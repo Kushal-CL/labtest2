@@ -21,7 +21,7 @@ pipeline {
         stage('Testing') {
             steps {
                 echo 'starting testing'
-                bat '"%PYTHON%" -m py_compile app.py'
+                bat '"%PYTHON%" -m unitest python'
                 echo 'Test completed'
     }
 }
