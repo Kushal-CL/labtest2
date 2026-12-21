@@ -1,6 +1,6 @@
 pipeline {
   agent any
-  environments{
+  {
     python='C:/Users/STUDENT/AppData/Local/Programs/Python/Python313/python.exe'
 
   }
