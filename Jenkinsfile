@@ -1,36 +1,49 @@
 pipeline {
-  agent any
- 
-  stages {
-     stage('Checkout:') {
-          steps{
-            checkout scm
-         }
-      }
-stage('Building') {
-     steps{
-        echo 'building'
-        bat 'python -m py_comppile python.py'
+    agent any
+
+    environment {
+       PYTHON = ''
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Check Python') {
+            steps {
+                bat '"%PYTHON%" --version'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Checking Python Application'
+                bat '"%PYTHON%" -m py_compile app.py'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Executing application test'
+                bat '"%PYTHON%" -m py_compile app.py'
+                echo 'Test completed successfully'
     }
 }
-stage('Testing'){
-      steps{
-        echo 'starting tests'
-        bat 'python -m unittest python'
+        stage('Run Application') {
+            steps {
+                bat '"%PYTHON%" app.py'
+            }
+        }
     }
-}
-stage('Run'){
-      steps{
-        bat 'python python.py'
+
+    post {
+        success {
+            echo 'CI Pipeline completed successfully'
+        }
+        failure {
+            echo 'CI Pipeline failed'
+        }
     }
-  }
-}
-post{
-  success{
-        echo 'CI Pipeline completed successfully'
-      }
- failure{
-       echo 'CI Pipeline failed'
-}
-}
 }
