@@ -6,19 +6,19 @@ pipeline {
             checkout scm
          }
       }
-stage('Build') {
+stage('Building') {
      steps{
-        echo 'Checking Python application'
+        echo 'building'
         bat 'python -m py_comppile python.py'
     }
 }
-stage('Test'){
+stage('Testing'){
       steps{
-        echo 'excuting automated tests'
+        echo 'starting tests'
         bat 'python -m unittest python'
     }
 }
-stage('Run Application'){
+stage('Run'){
       steps{
         bat 'python python.py'
     }
