@@ -9,7 +9,7 @@ def subtract(a, b):
 def multiply(a, b):
     return a * b
 
-class TestCalculator(unittest.TestCase):
+class Test_case(unittest.TestCase):
     def test_add(self):
         self.assertEqual(add(20, 20), 40)
 
