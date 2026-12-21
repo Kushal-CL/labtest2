@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-       PYTHON = ''
+       PYTHON = 'C:/Users/STUDENT/AppData/Local/Programs/Python/Python313/python.exe'
     }
 
     stages {
@@ -12,27 +12,22 @@ pipeline {
             }
         }
 
-        stage('Check Python') {
+        stage('Building') {
             steps {
-                bat '"%PYTHON%" --version'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                echo 'Checking Python Application'
+                echo 'building'
                 bat '"%PYTHON%" -m py_compile app.py'
             }
         }
-        stage('Test') {
+        stage('Testing') {
             steps {
-                echo 'Executing application test'
+                echo 'starting testing'
                 bat '"%PYTHON%" -m py_compile app.py'
-                echo 'Test completed successfully'
+                echo 'Test completed'
     }
 }
-        stage('Run Application') {
+        stage('Running') {
             steps {
+                echo 'running the program'
                 bat '"%PYTHON%" app.py'
             }
         }
@@ -40,7 +35,7 @@ pipeline {
 
     post {
         success {
-            echo 'CI Pipeline completed successfully'
+            echo 'CI Pipeline success'
         }
         failure {
             echo 'CI Pipeline failed'
