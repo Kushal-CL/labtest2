@@ -20,7 +20,6 @@ class Test_case(unittest.TestCase):
         self.assertEqual(multiply(5, 4), 20)
 
 if __name__ == "__main__":
-    print("Student Calculator")
     print("20+20:", add(20, 20))
     print("20-10:", subtract(20, 10))
     print("5*4:", multiply(5, 4))
