@@ -21,10 +21,11 @@ pipeline {
         stage('Testing') {
             steps {
                 echo 'starting testing'
-                bat '"%PYTHON%" -m unitest app.py'
+                bat '"%PYTHON%" -m unittest app.py'
                 echo 'Test completed'
     }
 }
+
         stage('Running') {
             steps {
                 echo 'running the program'
